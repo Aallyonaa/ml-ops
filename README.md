@@ -15,6 +15,15 @@
 
 Задайте `AWS_ACCESS_KEY_ID` и `AWS_SECRET_ACCESS_KEY` в переменных окружения до запуска ноутбуков или Compose. Для Docker Compose эти переменные также можно задать в локальном `.env`. Ключи выдавались в Telegram курса.
 
+В PowerShell подставьте выданные значения вместо заглушек:
+
+```powershell
+$env:AWS_ACCESS_KEY_ID = 'ID_КЛЮЧА'
+$env:AWS_SECRET_ACCESS_KEY = 'СЕКРЕТНЫЙ_КЛЮЧ'
+```
+
+Запускайте Jupyter или Docker Compose из того же окна PowerShell. Эти переменные действуют до закрытия окна.
+
 По умолчанию используется `https://storage.yandexcloud.net` и регион `ru-central1`. При необходимости параметры задаются через `S3_BUCKET`, `S3_KEY`, `S3_ENDPOINT_URL` и `AWS_DEFAULT_REGION`.
 
 ## Запуск ноутбуков
@@ -51,4 +60,8 @@ $listing = @{
 Invoke-RestMethod http://localhost:8000/predict -Method Post -ContentType application/json -Body $listing
 ```
 
-Ответ содержит числовое поле `prediction` с оценкой цены за ночь.
+В проверочном запуске API вернул `HTTP 200` и оценку цены за ночь:
+
+```json
+{"prediction": 137.07}
+```
