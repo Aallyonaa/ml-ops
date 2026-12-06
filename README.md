@@ -1,9 +1,54 @@
 # Прогноз цены жилья на Inside Airbnb
 
-Задача регрессии — оценить цену за ночь по характеристикам объявления. Учебные данные лежат в Yandex Object Storage: `s3://mlops26-course-bucket/prepared/listings.csv`.
+Задача регрессии — оценить цену за ночь по характеристикам объявления. Используем 20 151 объявление из учебного CSV Inside Airbnb. Целевая колонка — `price`. В модели учитываем тип жилья и комнаты, район, вместимость, число спален, ванных и кроватей, минимальное число ночей и координаты. Идентификатор объявления и дату снимка в модель не передаём.
 
-## Окружение
+Данные в Yandex Object Storage — `s3://mlops26-course-bucket/prepared/listings.csv`.
 
-Создайте виртуальное окружение Python и установите зависимости из `requirements.txt`. Для чтения из S3 задайте `AWS_ACCESS_KEY_ID` и `AWS_SECRET_ACCESS_KEY` в переменных окружения до запуска Python. Endpoint — `https://storage.yandexcloud.net`, регион — `ru-central1`. Для другого источника задайте `S3_BUCKET`, `S3_KEY`, `S3_ENDPOINT_URL` и `AWS_DEFAULT_REGION`.
+## Структура
 
-Результаты обучения и локальные копии данных хранятся вне Git.
+- `01_read_data.ipynb` — чтение из S3, проверка локальной копии, train/test и сравнение с медианным прогнозом.
+- `02_pipeline.ipynb` — обучение и проверка сохранённого sklearn Pipeline.
+- `data.py`, `model.py`, `train.py` — загрузка данных, пайплайн и пакетное обучение.
+- `api.py`, `Dockerfile.train`, `Dockerfile.api`, `compose.yaml` — сервис предсказаний и запуск контейнеров.
+
+## Настройка S3
+
+Задайте `AWS_ACCESS_KEY_ID` и `AWS_SECRET_ACCESS_KEY` в переменных окружения до запуска ноутбуков или Compose. Для Docker Compose эти переменные также можно задать в локальном `.env`. Ключи выдавались в Telegram курса.
+
+По умолчанию используется `https://storage.yandexcloud.net` и регион `ru-central1`. При необходимости параметры задаются через `S3_BUCKET`, `S3_KEY`, `S3_ENDPOINT_URL` и `AWS_DEFAULT_REGION`.
+
+## Запуск ноутбуков
+
+Используйте Python 3.13. Из корня проекта выполните:
+
+```bash
+python -m pip install -r requirements.txt jupyterlab
+python -m jupyterlab
+```
+
+Запустите ячейки каждого ноутбука сверху вниз. При разбиении 80/20 с `random_state=42` медианный прогноз даёт MAE 144.01 и RMSE 368.31. Ridge даёт MAE 116.33 и RMSE 324.51. Метрики приведены в единицах столбца `price`.
+
+## Запуск Docker Compose
+
+```bash
+docker compose up --build
+```
+
+Сервис `train` читает данные из S3, обучает Pipeline и сохраняет `model.pkl` в том `model-data`. После успешного завершения обучения запускается `api` и один раз загружает модель из этого тома.
+
+Пример запроса в PowerShell:
+
+```powershell
+$listing = @{
+    room_type = "Entire home/apt"
+    property_type = "Entire rental unit"
+    accommodates = 2
+    bedrooms = 1
+    minimum_nights = 2
+    latitude = 51.51
+    longitude = -0.12
+} | ConvertTo-Json
+Invoke-RestMethod http://localhost:8000/predict -Method Post -ContentType application/json -Body $listing
+```
+
+Ответ содержит числовое поле `prediction` с оценкой цены за ночь.
