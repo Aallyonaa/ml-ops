@@ -1,0 +1,17 @@
+
+# Python and Jupyter
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Local credentials
+.env
+.env.*
+!.env.example
+secretkeys*.py
+
+# Local data and trained models
+data/
+*.pkl
