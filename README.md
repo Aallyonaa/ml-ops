@@ -91,3 +91,12 @@ pytest
 ## CI
 
 GitHub Actions запускает pytest на Python 3.13 при push и pull_request. Результаты доступны во вкладке Actions.
+
+## Анализ предсказаний в Streamlit
+
+```bash
+python -m pip install -r requirements-streamlit.txt
+streamlit run app.py
+```
+
+Откройте приложение в браузере (обычно http://localhost:8501). Загрузите базовый и новый CSV со столбцом prediction, например data/baseline_predictions.csv и data/new_predictions.csv, созданные ноутбуком MLflow. Можно загрузить свои CSV с прогнозами. Приложение показывает число объектов, статистики, распределения и сравнение квантилей. Для запуска S3 и API не нужны.
