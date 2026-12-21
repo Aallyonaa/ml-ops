@@ -87,3 +87,7 @@ pytest
 ```
 
 Проверяются чтение CSV через mock S3, подготовка данных, работа Pipeline, сохранение и загрузка модели, запрос POST /predict через TestClient. Тесты работают на небольшой таблице без доступа к S3.
+
+## CI
+
+GitHub Actions запускает pytest на Python 3.13 при push и pull_request. Результаты доступны во вкладке Actions.
