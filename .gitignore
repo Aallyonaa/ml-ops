@@ -15,3 +15,9 @@ secretkeys*.py
 # Local data and trained models
 data/
 *.pkl
+
+# MLflow and tests
+mlflow.db*
+mlruns/
+mlartifacts/
+.pytest_cache/

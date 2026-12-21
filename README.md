@@ -65,3 +65,16 @@ Invoke-RestMethod http://localhost:8000/predict -Method Post -ContentType applic
 ```json
 {"prediction": 137.07}
 ```
+
+## ДЗ2. Эксперименты с MLflow
+
+Установите зависимости и запустите ноутбук 03_mlflow.ipynb с настроенным доступом к S3.
+
+```bash
+python -m pip install -r requirements-mlflow.txt jupyterlab
+python -m jupyterlab
+```
+
+В ноутбуке сравниваются три значения alpha для Ridge на одинаковом разбиении данных. MLflow сохраняет параметры, MAE, RMSE и model.pkl для каждого запуска. Метаданные сохраняются локально в mlflow.db, артефакты — в локальном хранилище MLflow.
+
+В ходе обучения также создаются два CSV с прогнозами Ridge (alpha=1): data/baseline_predictions.csv по обучающей выборке и data/new_predictions.csv по тестовой выборке. Они нужны для демонстрации анализа предсказаний.
