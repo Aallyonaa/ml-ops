@@ -78,3 +78,12 @@ python -m jupyterlab
 В ноутбуке сравниваются три значения alpha для Ridge на одинаковом разбиении данных. MLflow сохраняет параметры, MAE, RMSE и model.pkl для каждого запуска. Метаданные сохраняются локально в mlflow.db, артефакты — в локальном хранилище MLflow.
 
 В ходе обучения также создаются два CSV с прогнозами Ridge (alpha=1): data/baseline_predictions.csv по обучающей выборке и data/new_predictions.csv по тестовой выборке. Они нужны для демонстрации анализа предсказаний.
+
+## Тестирование
+
+```bash
+python -m pip install -r requirements-test.txt
+pytest
+```
+
+Проверяются чтение CSV через mock S3, подготовка данных, работа Pipeline, сохранение и загрузка модели, запрос POST /predict через TestClient. Тесты работают на небольшой таблице без доступа к S3.
